@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 
 const normalize = (value: string) => value.normalize("NFKC").trim().toLocaleLowerCase("ja-JP").replace(/\s+/g, " ");
 const code = () => Math.random().toString(36).slice(2, 8).toUpperCase();
+const musicEras = new Set(["1970s", "1980s", "1990s", "2000s", "2010s", "2020s"]);
 
 async function currentUser() {
   const identity = await getChatGPTUser();
@@ -76,7 +77,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true });
     }
     if (body.action === "updateProfile") {
-      await db.update(users).set({ displayName: body.displayName.trim(), bio: body.bio?.trim() || "" }).where(eq(users.id, identity.userId));
+      const musicEra = musicEras.has(body.musicEra) ? body.musicEra : "2010s";
+      await db.update(users).set({ displayName: body.displayName.trim(), bio: body.bio?.trim() || "", musicEra }).where(eq(users.id, identity.userId));
       return NextResponse.json({ ok: true });
     }
     if (body.action === "updateGroup") {

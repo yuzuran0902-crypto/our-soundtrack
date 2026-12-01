@@ -1,0 +1,1 @@
+ALTER TABLE `users` ADD `music_era` text DEFAULT '2010s' NOT NULL;

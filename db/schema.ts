@@ -5,6 +5,7 @@ export const users = sqliteTable("users", {
   email: text("email").notNull(),
   displayName: text("display_name").notNull(),
   bio: text("bio").notNull().default(""),
+  musicEra: text("music_era").notNull().default("2010s"),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
 });
 

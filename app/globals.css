@@ -19,3 +19,14 @@
 /* Japanese display type needs extra weight for small screens and dark UI. */
 .group-hero h1,.section-heading h2,.form-page>h1,.member-profile h1,.empty-state h1{font-family:"Noto Sans JP",sans-serif;font-weight:800}
 .record-info h3,.soft-empty h3,.member-row b,.groups-grid b{font-weight:700}
+
+/* Era-based discovery keeps the first registration step playful and low-friction. */
+.era-suggestions{padding:20px;border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));border-radius:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 14%,#191b24),#191b24)}
+.era-suggestions-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:17px}
+.era-suggestions-heading>div{display:flex;align-items:center;gap:11px}.era-suggestions-heading>div>svg{width:24px;color:var(--accent-2)}
+.era-suggestions-heading span{display:flex;flex-direction:column}.era-suggestions-heading b{font-size:17px}.era-suggestions-heading small{margin-top:2px;color:var(--muted);font-size:12px}
+.era-suggestions-heading label{min-width:145px;font-size:12px}.era-suggestions-heading select{min-height:40px;padding:8px 35px 8px 11px}
+.suggestion-chips{display:flex;flex-wrap:wrap;gap:9px}.suggestion-chips button{min-height:38px;padding:8px 13px;border:1px solid #ffffff1f;border-radius:999px;background:#10121a;color:#e7e9ef;font:700 14px "Noto Sans JP",sans-serif;transition:.18s ease}
+.suggestion-chips button:hover,.suggestion-chips button.selected{border-color:var(--accent-2);background:var(--accent-2);color:#11131b;transform:translateY(-1px)}
+.era-suggestions>p{margin:14px 0 0;color:var(--muted);font-size:12px}
+@media(max-width:600px){.era-suggestions{padding:17px 14px}.era-suggestions-heading{align-items:stretch;flex-direction:column}.era-suggestions-heading label{width:100%}.suggestion-chips{gap:7px}.suggestion-chips button{font-size:13px;padding:7px 11px}}
