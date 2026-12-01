@@ -1,0 +1,1 @@
+ALTER TABLE `favorites` ADD `youtube_url` text DEFAULT '' NOT NULL;

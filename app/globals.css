@@ -30,3 +30,7 @@
 .suggestion-chips button:hover,.suggestion-chips button.selected{border-color:var(--accent-2);background:var(--accent-2);color:#11131b;transform:translateY(-1px)}
 .era-suggestions>p{margin:14px 0 0;color:var(--muted);font-size:12px}
 @media(max-width:600px){.era-suggestions{padding:17px 14px}.era-suggestions-heading{align-items:stretch;flex-direction:column}.era-suggestions-heading label{width:100%}.suggestion-chips{gap:7px}.suggestion-chips button{font-size:13px;padding:7px 11px}}
+
+.record-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.record-actions a,.record-actions button{min-height:36px;padding:7px 11px;border:1px solid #ffffff20;border-radius:8px;background:#1b1d26;color:#dfe1e8;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 12px "Noto Sans JP",sans-serif;text-decoration:none}.record-actions svg{width:16px;height:16px}.record-actions .youtube-link{border-color:#ff5a5f55;background:#ff3b4218;color:#ff8589}.record-actions .youtube-link:hover{background:#ff3b42;color:white}.record-actions button:hover{border-color:var(--accent-2);color:var(--accent-2)}
+.youtube-field>span{display:flex;align-items:center;gap:8px}.youtube-field>span>svg{width:22px;height:22px;color:#ff4f55}.youtube-field>span small{margin-left:3px}
+@media(max-width:600px){.record-actions{flex-direction:column}.record-actions a,.record-actions button{width:100%;min-height:40px}.youtube-field>span{align-items:flex-start;flex-wrap:wrap}}

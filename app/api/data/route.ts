@@ -66,8 +66,11 @@ export async function POST(request: NextRequest) {
     }
     if (body.action === "saveFavorite") {
       if (!(await isMember(identity.userId, body.groupId))) return NextResponse.json({ error: "権限がありません" }, { status: 403 });
-      const values = { groupId: body.groupId, userId: identity.userId, artistName: body.artistName.trim(), artistKey: normalize(body.artistName), trackName: body.trackName.trim(), trackKey: `${normalize(body.artistName)}::${normalize(body.trackName)}`, albumName: body.albumName?.trim() || "", artworkUrl: body.artworkUrl?.trim() || "", playbackUrl: body.playbackUrl?.trim() || "", comment: body.comment?.trim() || "", updatedAt: new Date() };
-      const existing = await db.select().from(favorites).where(and(eq(favorites.groupId, body.groupId), eq(favorites.userId, identity.userId), eq(favorites.artistKey, values.artistKey))).get();
+      const values = { groupId: body.groupId, userId: identity.userId, artistName: body.artistName.trim(), artistKey: normalize(body.artistName), trackName: body.trackName.trim(), trackKey: `${normalize(body.artistName)}::${normalize(body.trackName)}`, albumName: body.albumName?.trim() || "", artworkUrl: body.artworkUrl?.trim() || "", youtubeUrl: body.youtubeUrl?.trim() || "", playbackUrl: body.playbackUrl?.trim() || "", comment: body.comment?.trim() || "", updatedAt: new Date() };
+      const existing = body.id
+        ? await db.select().from(favorites).where(and(eq(favorites.id, body.id), eq(favorites.groupId, body.groupId), eq(favorites.userId, identity.userId))).get()
+        : await db.select().from(favorites).where(and(eq(favorites.groupId, body.groupId), eq(favorites.userId, identity.userId), eq(favorites.artistKey, values.artistKey))).get();
+      if (body.id && !existing) return NextResponse.json({ error: "この曲は編集できません" }, { status: 403 });
       if (existing) await db.update(favorites).set(values).where(eq(favorites.id, existing.id));
       else await db.insert(favorites).values({ id: crypto.randomUUID(), ...values, provider: "manual", createdAt: new Date() });
       return NextResponse.json({ ok: true });

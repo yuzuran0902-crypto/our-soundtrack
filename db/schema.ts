@@ -39,6 +39,7 @@ export const favorites = sqliteTable("favorites", {
   trackKey: text("track_key").notNull(),
   albumName: text("album_name").notNull().default(""),
   artworkUrl: text("artwork_url").notNull().default(""),
+  youtubeUrl: text("youtube_url").notNull().default(""),
   playbackUrl: text("playback_url").notNull().default(""),
   comment: text("comment").notNull().default(""),
   provider: text("provider").notNull().default("manual"),
